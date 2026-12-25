@@ -1,0 +1,15 @@
+{
+  "pass_score": 75,
+  "fail_on_blocker": true,
+  "weights": {
+    "correctness": 20,
+    "security": 20,
+    "scalability": 15,
+    "reliability": 12,
+    "testing": 12,
+    "database": 7,
+    "api_design": 6,
+    "observability": 4,
+    "maintainability": 4
+  }
+}
