@@ -40,7 +40,7 @@ export class ApiExceptionFilter extends BaseExceptionFilter {
     if (status >= 500) {
       this.logger.error(
         `${request.method} ${request.path} failed`,
-        exception instanceof Error ? exception.stack : String(exception),
+        describe(exception),
       );
       return response.status(status).json({
         error: { code: 'INTERNAL_ERROR', message: 'Something went wrong' },
@@ -57,4 +57,15 @@ export class ApiExceptionFilter extends BaseExceptionFilter {
       },
     });
   }
+}
+
+/** Includes the cause, which is where Drizzle keeps the database's own error. */
+function describe(exception: unknown): string {
+  if (!(exception instanceof Error)) {
+    return String(exception);
+  }
+  const { cause } = exception as { cause?: unknown };
+  return cause
+    ? `${exception.stack}\nCaused by: ${describe(cause)}`
+    : exception.stack;
 }
