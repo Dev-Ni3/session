@@ -18,6 +18,7 @@ MoneySign® represents your financial personality
 - [Prerequisites](#prerequisites)
 - [Technology Used](#technology-used)
 - [Installation](#installation)
+- [Tasks](#tasks)
 - [Contributing](#contributing)
 
 ## Introduction
@@ -56,6 +57,43 @@ npm install
 
 # Start the development server
 npm run start:dev
+```
+
+## Tasks
+
+The Tasks screen is at `/tasks` and its API is under `/api/tasks`. The API is in `src/tasks` and the screen is in `web`.
+
+Set these in the environment or in a `.env` file, which git ignores:
+
+| Variable            | Purpose                                                              |
+| ------------------- | -------------------------------------------------------------------- |
+| `DATABASE_URL`      | PostgreSQL 13 or later                                               |
+| `JWT_SECRET`        | Checks sign-in tokens signed with HS256                              |
+| `JWT_PUBLIC_KEY`    | Use instead of `JWT_SECRET` for tokens signed with RS256 or ES256    |
+| `JWT_USER_ID_CLAIM` | The token claim that holds the user's UUID. Defaults to `sub`        |
+| `JWT_COOKIE`        | The cookie that holds the token in browsers. Defaults to `access_token` |
+| `PORT`              | Defaults to `3000`                                                   |
+
+This app does not sign users in. The sign-in service must issue the token, as an `Authorization: Bearer` header or an HttpOnly cookie.
+
+```bash
+npm run db:migrate   # Create or update the tasks table
+npm run build:web    # Build the screen, which needs Node.js 20.19 or later
+npm run start:dev
+```
+
+To try it locally, create a token with your `JWT_SECRET`, then run `document.cookie = 'access_token=TOKEN; path=/'` in the browser console on `/tasks`:
+
+```bash
+node -e "console.log(require('jsonwebtoken').sign({ sub: crypto.randomUUID() }, process.env.JWT_SECRET))"
+```
+
+The API and browser tests need an empty test database. The browser tests use Google Chrome and the built app:
+
+```bash
+TEST_DATABASE_URL=postgres://localhost/tasks_test npm run test:e2e
+npm --prefix web test
+npm run build && TEST_DATABASE_URL=postgres://localhost/tasks_test npm --prefix web run test:browser
 ```
 
 ## Contributing

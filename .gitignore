@@ -1,6 +1,12 @@
 # compiled output
 /dist
 /node_modules
+/web/dist
+/web/node_modules
+/web/test-results
+
+# Local settings and secrets
+.env
 
 # Logs
 logs
