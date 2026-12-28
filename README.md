@@ -63,6 +63,8 @@ npm run start:dev
 
 The Tasks screen is at `/tasks` and its API is under `/api/tasks`. The API is in `src/tasks` and the screen is in `web`.
 
+For features, API reference and design notes, see [docs/tasks.md](docs/tasks.md).
+
 Set these in the environment or in a `.env` file, which git ignores:
 
 | Variable            | Purpose                                                              |
